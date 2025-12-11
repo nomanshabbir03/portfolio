@@ -1,0 +1,1963 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noman Shabbir - Web Developer Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 5%;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #000;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo:focus {
+            outline: 2px solid #ff6b35;
+            border-radius: 4px;
+            padding: 2px 4px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #ff6b35;
+        }
+
+        .nav-links a:focus {
+            outline: 2px solid #ff6b35;
+            outline-offset: 4px;
+            border-radius: 4px;
+        }
+
+        /* Hide mobile nav toggle on larger screens; shown via media queries on small screens */
+        .nav-toggle {
+            display: none;
+            background: transparent;
+            border: none;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 8rem 5% 4rem;
+            text-align: center;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            color: #1a1a1a;
+        }
+
+        .hero-content h2 {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            font-weight: 400;
+            color: #555;
+            margin-bottom: 3rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .btn:focus {
+            outline: 2px solid #ff6b35;
+            outline-offset: 2px;
+        }
+
+        .btn-primary {
+            background: #ff6b35;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #e55a2b;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255, 107, 53, 0.3);
+        }
+
+        .btn-primary:focus {
+            outline: 2px solid white;
+            outline-offset: 2px;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #333;
+            border: 2px solid #333;
+        }
+
+        .btn-secondary:hover {
+            background: #333;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary:focus {
+            outline: 2px solid #333;
+            outline-offset: 2px;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: #666;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        /* About Section */
+        .about {
+            background: #fff;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-image {
+            width: 170%;
+            max-width: 300px;
+            aspect-ratio: 1 / 1;
+            /* square container */
+            background: linear-gradient(to bottom,
+                    rgba(152, 153, 148, 1),
+                    rgba(158, 158, 156, 1),
+                    rgba(168, 170, 169, 1),
+                    rgba(177, 178, 180, 1),
+                    rgba(177, 181, 182, 1),
+                    rgba(178, 179, 183, 1),
+                    rgba(173, 174, 176, 1),
+                    rgba(166, 170, 173, 1));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            /* vertically centers the image */
+            justify-content: center;
+            /* horizontally centers the image */
+            overflow: hidden;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            /* keeps full image visible, no cropping */
+            object-position: center;
+            /* centers the image inside container */
+            display: block;
+        }
+
+
+
+        .about-text h3 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .about-text h4 {
+            font-size: 1.3rem;
+            color: #ff6b35;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .skill-tag {
+            background: #f0f0f0;
+            padding: 0.5rem 1.2rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Services Section */
+        .services {
+            background: #f9f9f9;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        /* Card Layout Fix Applied */
+        .service-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+            position: relative;
+
+            /* FIX ADDED */
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .service-card.popular {
+            border: 3px solid #ff6b35;
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            background: #ff6b35;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .service-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .service-card .price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #ff6b35;
+            margin-bottom: 1.5rem;
+        }
+
+        /* List pushes button down */
+        .service-card ul {
+            list-style: none;
+
+            /* FIX ADDED */
+            flex-grow: 1;
+
+            margin-bottom: 2rem;
+        }
+
+        .service-card ul li {
+            padding: 0.5rem 0;
+            color: #555;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .service-card ul li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #4caf50;
+            font-weight: 700;
+        }
+
+        /* Button Alignment Fix */
+        .service-card .btn-primary {
+            margin-top: auto;
+            width: 100%;
+            text-align: center;
+        }
+
+
+        /* Projects Section */
+        .projects {
+            background: #fff;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .project-card {
+            background: #f9f9f9;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            font-weight: 700;
+            object-fit: cover;
+            overflow: hidden;
+        }
+
+        .project-image.restaurant {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .project-image.gym {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .project-image.medical {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+
+        .project-image.ecommerce {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+
+        /* Handle real images in project cards */
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+
+        .project-content {
+            padding: 1.5rem;
+        }
+
+        .project-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .project-content p {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .project-link {
+            color: #ff6b35;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .project-link:hover {
+            gap: 0.8rem;
+        }
+
+        /* Process Section */
+        .process {
+            background: #f9f9f9;
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .process-step {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .process-number {
+            width: 60px;
+            height: 60px;
+            background: #ff6b35;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 auto 1rem;
+        }
+
+        .process-step h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .process-step p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            background: #fff;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .testimonial-card {
+            background: #f9f9f9;
+            padding: 2.5rem 2rem;
+            border-radius: 15px;
+            box-shadow: 0 6px 22px rgba(0, 0, 0, 0.06);
+            text-align: center;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            /* KEY FIX */
+            min-height: 420px;
+            /* ensure equal height */
+        }
+
+        /* Testimonials Section (avatar centered, author anchored bottom) */
+        .testimonials {
+            background: #fff;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        /* Card: keeps equal heights and places author at bottom */
+        .testimonial-card {
+            background: #f9f9f9;
+            padding: 2.5rem 2rem;
+            border-radius: 15px;
+            box-shadow: 0 6px 22px rgba(0, 0, 0, 0.06);
+            text-align: center;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            /* author block stays at bottom */
+            min-height: 420px;
+            /* adjust if you want taller/shorter cards */
+        }
+
+        /* Top content wrapper (avatar + stars + text) */
+        .testimonial-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            /* centers avatar and stars */
+            gap: 0.5rem;
+            text-align: center;
+        }
+
+        /* Avatar centered explicitly */
+        .testimonial-avatar {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.18);
+            overflow: hidden;
+            margin: 0 auto;
+            /* ENSURES horizontal centering */
+        }
+
+        /* Image fits perfectly and remains centered */
+        .testimonial-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Stars and review text */
+        .stars {
+            color: #ffd700;
+            font-size: 1.05rem;
+            margin-top: 0.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .testimonial-card p {
+            font-style: italic;
+            color: #555;
+            margin: 0.5rem 0 1rem 0;
+            line-height: 1.6;
+            max-width: 38rem;
+        }
+
+        /* Bottom author block centered and anchored */
+        .testimonial-author,
+        .testimonial-role {
+            text-align: center;
+            width: 100%;
+        }
+
+        .testimonial-author {
+            font-weight: 700;
+            color: #222;
+            margin-top: 1rem;
+        }
+
+        .testimonial-role {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+
+
+        /* Contact Section */
+        .contact {
+            background: linear-gradient(135deg, #f3f5ff 0%, #97939b 100%);
+            color: rgb(90, 87, 87);
+            border-radius: 30px;
+            margin: 5rem 5%;
+            padding: 5rem 3rem;
+        }
+
+        .contact h2 {
+            color: rgb(34, 33, 33);
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 3rem auto 0;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.2);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .submit-btn {
+            background: white;
+            color: #ff6b35;
+            padding: 1rem 3rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            max-width: 300px;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255, 255, 255, 0.3);
+        }
+
+        .submit-btn:focus {
+            outline: 2px solid #ff6b35;
+            outline-offset: 2px;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 3rem 5%;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+
+        .footer-section {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.75rem;
+            line-height: 1.6;
+        }
+
+        .footer-section a {
+            color: #aaa;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            display: inline-block;
+        }
+
+        .footer-section a:hover,
+        .footer-section a:focus {
+            color: #ff6b35;
+            outline: none;
+        }
+
+        .footer-section a:focus {
+            text-decoration: underline;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid #333;
+            color: #888;
+            font-size: 0.95rem;
+        }
+
+        /* ===========================
+           RESPONSIVE DESIGN (FULLY ENHANCED)
+           Mobile-first approach with comprehensive media queries for tablets, mobile, and extra-small devices.
+           All images have object-fit: cover, all grids collapse to single column on mobile.
+           Enhanced accessibility with aria attributes for navigation toggle.
+        =========================== */
+
+        /* TABLET SCREENS: 768px to 992px */
+        @media (max-width: 992px) {
+
+            /* Adjust section padding for tablets */
+            section {
+                padding: 4rem 5%;
+            }
+
+            /* Nav adjustments for tablets */
+            nav {
+                padding: 1rem 3%;
+            }
+
+            .nav-links {
+                gap: 1.5rem;
+            }
+
+            .nav-links a {
+                font-size: 0.95rem;
+            }
+
+            /* Hero section padding reduction */
+            .hero {
+                padding: 7rem 5% 4rem;
+                min-height: auto;
+            }
+
+            .hero-content h1 {
+                font-size: clamp(2rem, 4vw, 3rem);
+            }
+
+            .hero-content h2 {
+                font-size: clamp(1rem, 2.5vw, 1.5rem);
+            }
+
+            .cta-buttons {
+                gap: 1rem;
+            }
+
+            .btn {
+                padding: 0.9rem 2rem;
+                font-size: 0.95rem;
+            }
+
+            /* About section: switch to single column on tablets */
+            .about-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 2.5rem;
+                align-items: center;
+            }
+
+            .about-image {
+                max-width: 280px;
+                margin: 0 auto;
+                aspect-ratio: 1;
+            }
+
+            .about-text h3 {
+                font-size: 1.8rem;
+            }
+
+            .about-text h4 {
+                font-size: 1.2rem;
+            }
+
+            /* Services grid: 2 columns on tablets */
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem;
+            }
+
+            .service-card {
+                padding: 2rem;
+            }
+
+            .service-card h3 {
+                font-size: 1.6rem;
+            }
+
+            .service-card .price {
+                font-size: 2rem;
+            }
+
+            /* Projects grid: 2 columns on tablets */
+            .projects-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem;
+            }
+
+            .project-card {
+                overflow: hidden;
+            }
+
+            .project-image {
+                height: 180px;
+                font-size: 2.5rem;
+            }
+
+            .project-content {
+                padding: 1.3rem;
+            }
+
+            /* Process grid: 2 columns on tablets */
+            .process-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem;
+            }
+
+            .process-step {
+                padding: 1.8rem;
+            }
+
+            /* Testimonials grid: 2 columns on tablets */
+            .testimonials-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem;
+            }
+
+            .testimonial-card {
+                min-height: 380px;
+                padding: 2rem;
+            }
+
+            .testimonial-avatar {
+                width: 65px;
+                height: 65px;
+                font-size: 1rem;
+            }
+
+            .testimonial-card p {
+                font-size: 0.9rem;
+                line-height: 1.5;
+            }
+
+            /* Contact section adjustments */
+            .contact {
+                margin: 4rem 5%;
+                padding: 4rem 2.5rem;
+                border-radius: 20px;
+            }
+
+            .contact-form {
+                max-width: 500px;
+                margin: 2.5rem auto 0;
+            }
+
+            /* Footer: adjust spacing */
+            .footer-content {
+                gap: 2.5rem;
+            }
+
+            .footer-section h3 {
+                font-size: 1.1rem;
+            }
+        }
+
+        /* MOBILE SCREENS: 480px to 768px */
+        @media (max-width: 768px) {
+
+            /* Global adjustments */
+            section {
+                padding: 3.5rem 4%;
+            }
+
+            nav {
+                padding: 1rem 4%;
+            }
+
+            /* Mobile nav: hide links by default and show toggle button (JS toggles .open) */
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                right: 4%;
+                background: rgba(255, 255, 255, 0.98);
+                padding: 1.5rem 1rem;
+                border-radius: 12px;
+                box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+                flex-direction: column;
+                gap: 1rem;
+                width: calc(100% - 32px);
+                max-width: none;
+                z-index: 999;
+            }
+
+            .nav-links a {
+                padding: 0.75rem 1rem;
+                display: block;
+                border-radius: 8px;
+                transition: background 0.3s;
+            }
+
+            .nav-links a:hover {
+                background: #f5f5f5;
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            /* Mobile nav toggle button styling */
+            .nav-toggle {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                background: transparent;
+                border: none;
+                cursor: pointer;
+                width: 48px;
+                height: 48px;
+                padding: 0.5rem;
+                z-index: 1001;
+            }
+
+            .nav-toggle:focus {
+                outline: 2px solid #ff6b35;
+                outline-offset: 2px;
+                border-radius: 4px;
+            }
+
+            .nav-toggle .hamburger {
+                width: 24px;
+                height: 2px;
+                background: #222;
+                position: relative;
+                transition: background 0.3s;
+            }
+
+            .nav-toggle .hamburger:before,
+            .nav-toggle .hamburger:after {
+                content: '';
+                position: absolute;
+                left: 0;
+                width: 24px;
+                height: 2px;
+                background: #222;
+                transition: all 0.3s;
+            }
+
+            .nav-toggle .hamburger:before {
+                top: -8px;
+            }
+
+            .nav-toggle .hamburger:after {
+                top: 8px;
+            }
+
+            /* Hamburger animation when menu is open */
+            .nav-toggle[aria-expanded="true"] .hamburger {
+                background: transparent;
+            }
+
+            .nav-toggle[aria-expanded="true"] .hamburger:before {
+                transform: rotate(45deg) translateY(6px);
+            }
+
+            .nav-toggle[aria-expanded="true"] .hamburger:after {
+                transform: rotate(-45deg) translateY(-6px);
+            }
+
+            /* Hero section mobile adjustments */
+            .hero {
+                padding: 6.5rem 4% 3rem;
+                margin-top: 3.5rem;
+                min-height: auto;
+                background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            }
+
+            .hero-content h1 {
+                font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+                margin-bottom: 1.5rem;
+            }
+
+            .hero-content h2 {
+                font-size: clamp(1rem, 2vw, 1.3rem);
+                margin-bottom: 2rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .btn {
+                padding: 0.75rem 1.2rem;
+                font-size: 0.95rem;
+                width: auto;
+                max-width: 280px;
+                margin: 0 auto;
+            }
+
+            .btn-secondary {
+                border-width: 2px;
+            }
+
+            /* About section mobile adjustments */
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                text-align: center;
+            }
+
+            .about-image {
+                max-width: 240px;
+                margin: 0 auto;
+                aspect-ratio: 1;
+                width: 100%;
+            }
+
+            .about-text h3 {
+                font-size: 1.6rem;
+                margin-bottom: 0.5rem;
+            }
+
+            .about-text h4 {
+                font-size: 1.1rem;
+            }
+
+            .about-text p {
+                font-size: 0.95rem;
+                margin-bottom: 1.2rem;
+            }
+
+            .skills {
+                gap: 0.75rem;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .skill-tag {
+                font-size: 0.85rem;
+                padding: 0.4rem 1rem;
+            }
+
+            /* Services grid: single column on mobile */
+            .services-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .service-card {
+                padding: 1.8rem;
+            }
+
+            .service-card h3 {
+                font-size: 1.4rem;
+                margin-bottom: 0.75rem;
+            }
+
+            .service-card .price {
+                font-size: 1.8rem;
+                margin-bottom: 1.2rem;
+            }
+
+            .popular-badge {
+                top: -12px;
+                right: 12px;
+                font-size: 0.75rem;
+                padding: 0.4rem 0.8rem;
+            }
+
+            .service-card ul li {
+                font-size: 0.9rem;
+                padding: 0.4rem 0 0.4rem 1.5rem;
+            }
+
+            /* Projects grid: single column on mobile */
+            .projects-grid {
+                grid-template-columns: 1fr;
+                gap: 1.3rem;
+            }
+
+            .project-image {
+                height: 160px;
+                font-size: 2rem;
+            }
+
+            .project-content {
+                padding: 1.2rem;
+            }
+
+            .project-content h3 {
+                font-size: 1.2rem;
+            }
+
+            .project-content p {
+                font-size: 0.9rem;
+            }
+
+            /* Process grid: single column on mobile */
+            .process-grid {
+                grid-template-columns: 1fr;
+                gap: 1.2rem;
+            }
+
+            .process-step {
+                padding: 1.5rem;
+            }
+
+            .process-number {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+
+            .process-step h3 {
+                font-size: 1.3rem;
+            }
+
+            .process-step p {
+                font-size: 0.9rem;
+            }
+
+            /* Testimonials grid: single column on mobile */
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+                gap: 1.3rem;
+            }
+
+            .testimonial-card {
+                min-height: auto;
+                padding: 1.8rem 1.5rem;
+                gap: 0.8rem;
+            }
+
+            .testimonial-avatar {
+                width: 60px;
+                height: 60px;
+                font-size: 1rem;
+            }
+
+            .testimonial-card p {
+                font-size: 0.9rem;
+                line-height: 1.5;
+                margin: 0.75rem 0;
+            }
+
+            .stars {
+                font-size: 1rem;
+            }
+
+            .testimonial-author {
+                font-size: 1rem;
+                margin-top: 0.75rem;
+            }
+
+            .testimonial-role {
+                font-size: 0.85rem;
+            }
+
+            /* Contact section mobile adjustments */
+            .contact {
+                margin: 3rem 4%;
+                padding: 3rem 1.5rem;
+                border-radius: 15px;
+            }
+
+            .section-title {
+                font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+            }
+
+            .section-subtitle {
+                font-size: 1rem;
+                margin-bottom: 2rem;
+            }
+
+            .contact-form {
+                max-width: 100%;
+                margin: 2rem auto 0;
+            }
+
+            .form-group input,
+            .form-group textarea {
+                padding: 0.9rem;
+                font-size: 1rem;
+            }
+
+            .form-group textarea {
+                min-height: 120px;
+            }
+
+            .submit-btn {
+                width: 100%;
+                padding: 1rem 1.5rem;
+                font-size: 0.95rem;
+            }
+
+            /* Footer mobile adjustments */
+            .footer-content {
+                display: flex;
+                flex-direction: column;
+                gap: 2rem;
+            }
+
+            .footer-section {
+                text-align: center;
+            }
+
+            .footer-section h3 {
+                font-size: 1rem;
+                margin-bottom: 0.8rem;
+            }
+
+            .footer-section ul li {
+                font-size: 0.9rem;
+                margin-bottom: 0.4rem;
+            }
+
+            footer {
+                padding: 2.5rem 4%;
+            }
+
+            .footer-bottom {
+                margin-top: 2rem;
+                padding-top: 1.5rem;
+                font-size: 0.85rem;
+            }
+        }
+
+        /* EXTRA SMALL DEVICES: below 480px */
+        @media (max-width: 480px) {
+
+            /* Global sizing for very small screens */
+            section {
+                padding: 3rem 3%;
+            }
+
+            nav {
+                padding: 0.75rem 3%;
+            }
+
+            .logo {
+                font-size: 1.3rem;
+            }
+
+            /* Hero adjustments for small screens */
+            .hero {
+                padding: 5.5rem 3% 2.5rem;
+                margin-top: 2.5rem;
+            }
+
+            .hero-content h1 {
+                font-size: clamp(1.5rem, 3vw, 2rem);
+                line-height: 1.1;
+                margin-bottom: 1rem;
+            }
+
+            .hero-content h2 {
+                font-size: 0.95rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .cta-buttons {
+                gap: 0.75rem;
+            }
+
+            .btn {
+                padding: 0.65rem 1rem;
+                font-size: 0.9rem;
+                width: auto;
+                max-width: 240px;
+            }
+
+            /* Section title sizing */
+            .section-title {
+                font-size: clamp(1.5rem, 3vw, 2rem);
+                margin-bottom: 0.8rem;
+            }
+
+            .section-subtitle {
+                font-size: 0.95rem;
+                margin-bottom: 1.5rem;
+            }
+
+            /* About section extra-small adjustments */
+            .about-image {
+                max-width: 200px;
+            }
+
+            .about-text h3 {
+                font-size: 1.4rem;
+            }
+
+            .about-text h4 {
+                font-size: 1rem;
+            }
+
+            .about-text p {
+                font-size: 0.9rem;
+            }
+
+            .skill-tag {
+                font-size: 0.8rem;
+                padding: 0.35rem 0.9rem;
+            }
+
+            /* Services card adjustments */
+            .service-card {
+                padding: 1.5rem;
+            }
+
+            .service-card h3 {
+                font-size: 1.3rem;
+            }
+
+            .service-card .price {
+                font-size: 1.6rem;
+            }
+
+            .service-card ul li {
+                font-size: 0.85rem;
+            }
+
+            /* Project card adjustments */
+            .project-image {
+                height: 140px;
+                font-size: 1.8rem;
+            }
+
+            .project-content h3 {
+                font-size: 1.1rem;
+            }
+
+            .project-content p {
+                font-size: 0.85rem;
+            }
+
+            /* Process step adjustments */
+            .process-step {
+                padding: 1.3rem;
+            }
+
+            .process-number {
+                width: 45px;
+                height: 45px;
+                font-size: 1rem;
+            }
+
+            .process-step h3 {
+                font-size: 1.1rem;
+            }
+
+            .process-step p {
+                font-size: 0.85rem;
+            }
+
+            /* Testimonial adjustments */
+            .testimonial-card {
+                padding: 1.5rem;
+                min-height: auto;
+            }
+
+            .testimonial-avatar {
+                width: 55px;
+                height: 55px;
+            }
+
+            .testimonial-card p {
+                font-size: 0.85rem;
+                margin: 0.5rem 0;
+            }
+
+            .testimonial-author {
+                font-size: 0.95rem;
+            }
+
+            /* Contact form adjustments */
+            .contact {
+                margin: 2.5rem 3%;
+                padding: 2.5rem 1.2rem;
+                border-radius: 12px;
+            }
+
+            .form-group input,
+            .form-group textarea {
+                padding: 0.8rem;
+                font-size: 0.95rem;
+            }
+
+            .form-group textarea {
+                min-height: 100px;
+            }
+
+            .submit-btn {
+                padding: 0.9rem 1.2rem;
+                font-size: 0.9rem;
+            }
+
+            /* Footer adjustments */
+            footer {
+                padding: 2rem 3%;
+            }
+
+            .footer-section h3 {
+                font-size: 0.95rem;
+            }
+
+            .footer-section ul li {
+                font-size: 0.85rem;
+            }
+
+            .footer-bottom {
+                font-size: 0.8rem;
+                margin-top: 1.5rem;
+                padding-top: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav role="navigation" aria-label="Main Navigation">
+        <div class="container">
+            <div class="logo" aria-label="Noman Shabbir - Web Developer Portfolio">Portfolio</div>
+            <!-- Mobile nav toggle with accessible aria attributes -->
+            <button class="nav-toggle" aria-expanded="false" aria-label="Toggle navigation menu"
+                aria-controls="nav-menu">
+                <span class="hamburger" aria-hidden="true"></span>
+            </button>
+            <ul class="nav-links" id="nav-menu" role="menubar">
+                <li role="none"><a href="#home" role="menuitem">Home</a></li>
+                <li role="none"><a href="#about" role="menuitem">About</a></li>
+                <li role="none"><a href="#services" role="menuitem">Services</a></li>
+                <li role="none"><a href="#projects" role="menuitem">Projects</a></li>
+                <li role="none"><a href="#contact" role="menuitem">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>I Build Modern Websites That Convert Visitors Into Customers</h1>
+            <h2>Web Developer specializing in helping businesses grow through a powerful and professional online
+                presence</h2>
+            <div class="cta-buttons">
+                <a href="#projects" class="btn btn-primary">View My Work</a>
+                <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="about-content">
+            <div class="about-image"><img src="nomanshabbir.jpg" alt="Noman Shabbir - Senior Web Developer" width="400"
+                    height="400" loading="lazy"></div>
+            <div class="about-text">
+                <h3>Noman Shabbir</h3>
+                <h4>Senior Web Developer</h4>
+                <p>I'm a web developer based in Lahore, Pakistan, serving clients worldwide. I specialize in creating
+                    fast, mobile-responsive websites for small businesses, startups, and entrepreneurs. With expertise
+                    in modern web technologies and a focus on conversion-driven design, I help businesses grow their
+                    online presence and attract more customers.</p>
+                <div class="skills">
+                    <span class="skill-tag">React</span>
+                    <span class="skill-tag">JavaScript</span>
+                    <span class="skill-tag">Tailwind CSS</span>
+                    <span class="skill-tag">Responsive Design</span>
+                    <span class="skill-tag">Web Development</span>
+                    <span class="skill-tag">UI/UX Design</span>
+                    <span class="skill-tag">SEO Optimization</span>
+                </div>
+                <p><strong>Open to freelance and contract work. Let's collaborate and grow your business
+                        online.</strong></p>
+                <a href="https://wa.me/923090334327?text=Hi, Anyone available" class="btn btn-primary">Contact Me</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <h2 class="section-title">Services & Packages</h2>
+        <p class="section-subtitle">Professional web solutions</p>
+
+        <div class="services-grid">
+
+            <div class="service-card">
+                <h3>Starter</h3>
+                <div class="price">$100</div>
+                <ul>
+                    <li>3-pages site (5-7 sections)</li>
+                    <li>Mobile responsive</li>
+                    <li>Contact form</li>
+                    <li>Social Media Integration</li>
+                    <li>1 week delivery</li>
+                    <li>Unlimited Revisions</li>
+                    <li>SEO basic</li>
+                </ul>
+                <a href="https://wa.me/923090334327?text=Hi, Anyone available to chat" class="btn btn-primary">Get
+                    Started</a>
+            </div>
+
+            <div class="service-card popular">
+                <span class="popular-badge">Most Popular</span>
+                <h3>Business</h3>
+                <div class="price">$300</div>
+                <ul>
+                    <li>5-7 custom pages</li>
+                    <li>Advanced animations</li>
+                    <li>CMS integration</li>
+                    <li>Security setup (SSL, firewall plugins)</li>
+                    <li>Social Media Integration</li>
+                    <li>Unlimited Revisions</li>
+                    <li>14 days delivery</li>
+                    <li>SEO optimization</li>
+                </ul>
+                <a href="https://wa.me/923090334327?text=Hi, Anyone available" class="btn btn-primary">Get Started</a>
+            </div>
+
+            <div class="service-card">
+                <h3>Premium</h3>
+                <div class="price">$1000</div>
+                <ul>
+                    <li>E-commerce store (Shopify / WordPress / MERN)</li>
+                    <li>Product pages, cart, checkout</li>
+                    <li>Payment gateway integration</li>
+                    <li>Inventory management setup</li>
+                    <li>Custom admin dashboard</li>
+                    <li>Email automation</li>
+                    <li>Sales tracking tools</li>
+                    <li>3 weeks delivery</li>
+                    <li>1 month free support</li>
+                </ul>
+                <a href="https://wa.me/923090334327?text=Hi, Anyone available" class="btn btn-primary">Get Started</a>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects">
+        <h2 class="section-title">Recent Projects</h2>
+        <p class="section-subtitle">Explore examples of my most recent work, built with modern tech stacks and a focus
+            on user experience.</p>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-image academy">📚</div>
+                <div class="project-content">
+                    <h3>Training Academy Website</h3>
+                    <p>Modern website for an online training academy with courses and student dashboard</p>
+                    <a href="https://aglo-academy.vercel.app/" class="project-link" target="_blank">View Live Site →</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-image restaurant">🍴</div>
+                <div class="project-content">
+                    <h3>Restaurant Website</h3>
+                    <p>Modern landing page for a local restaurant with online menu and reservations</p>
+                    <a href="https://v0-restaurant-website-landing.vercel.app/" target="_blank"
+                        class="project-link">View Live Site →</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-image gym">🏋️</div>
+                <div class="project-content">
+                    <h3>Fitness Gym Website</h3>
+                    <p>Dynamic website for a fitness center with class schedules and membership plans</p>
+                    <a href="https://nomanshabbir03.github.io/fitnessgym-website/" class="project-link"
+                        target="_blank">View Live Site →</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-image medical">🏥</div>
+                <div class="project-content">
+                    <h3>Medical Clinic Website</h3>
+                    <p>Professional healthcare website with appointment booking system</p>
+                    <a href="https://www.sutterhealth.org/" class="project-link" target="_blank">View Live Site →</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-image finance">💼</div>
+                <div class="project-content">
+                    <h3>Financial Services Website</h3>
+                    <p>Professional finance website for investment, tax consultancy, and client tools</p>
+                    <a href="https://zephor-tech-web.vercel.app" class="project-link" target="_blank">View Live Site
+                        →</a>
+                </div>
+            </div>
+            
+            <div class="project-card">
+                <div class="project-image ecommerce">🛍️</div>
+                <div class="project-content">
+                    <h3>E-commerce Store</h3>
+                    <p>Online store with full product catalog and shopping cart</p>
+                    <a href="https://pk.sapphireonline.pk/" class="project-link" target="_blank">View Live Site →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process">
+        <h2 class="section-title">How I Work</h2>
+        <div class="process-grid">
+            <div class="process-step">
+                <div class="process-number">1</div>
+                <h3>Discovery</h3>
+                <p>Understanding your business goals and requirements</p>
+            </div>
+            <div class="process-step">
+                <div class="process-number">2</div>
+                <h3>Design</h3>
+                <p>Creating modern mockups and design concepts</p>
+            </div>
+            <div class="process-step">
+                <div class="process-number">3</div>
+                <h3>Development</h3>
+                <p>Building your website with clean, efficient code</p>
+            </div>
+            <div class="process-step">
+                <div class="process-number">4</div>
+                <h3>Launch</h3>
+                <p>Testing, deployment, and ongoing support</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <h2 class="section-title">What Clients Say</h2>
+        <p class="section-subtitle">Trust from happy clients</p>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-avatar"><img src="woman1.jpg" alt="Sana A. - Startup Owner" width="72" height="72" loading="lazy" decoding="async"></div>
+                <div class="stars">★★★★★</div>
+                <p>"Honestly, working with him was such a relief. As a new startup owner, I had no idea how to explain
+                    everything properly, but he understood my vision better than I expected. The website he built looks
+                    clean, modern, and exactly how I imagined it—maybe even better. He stayed in touch throughout the
+                    whole process, listened to every small detail, and delivered right on time. I’ve already started
+                    getting great feedback from my customers. Truly grateful and definitely recommending him!"</p>
+                <div class="testimonial-author">Sana A.</div>
+                <div class="testimonial-role">Startup Owner</div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-avatar"><img src="Ali.R.jpg" alt="Ali R. - Restaurant Owner" width="72" height="72" loading="lazy" decoding="async"></div>
+                <div class="stars">★★★★★</div>
+                <p>"I’m really glad I chose him to build my restaurant’s website. As a busy restaurant owner, I didn’t
+                    have time to deal with complicated technical stuff. He made everything so easy — understood what I
+                    needed, created a clean and tasty looking site, and even helped me add menus and contact info just
+                    right. The website now looks great on phones and computers, and I’ve already seen more customers
+                    checking out our menu online. It made a big difference. I appreciate all the hard work and would
+                    happily recommend him!"</p>
+                <div class="testimonial-author">Ali R.</div>
+                <div class="testimonial-role">Restaurant Owner</div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-avatar"><img src="M. Patel.jpg" alt="M. Patel - Agency Lead" width="72" height="72" loading="lazy" decoding="async"></div>
+                <div class="stars">★★★★☆</div>
+                <p>""Working with him was a smooth and professional experience from start to finish. As an agency lead,
+                    I deal with a lot of freelancers, but his communication, quality of work, and attention to detail
+                    really stood out. He understood the project requirements quickly, delivered clean and
+                    well-structured work, and handled revisions without any hassle. The final website looked polished
+                    and perfectly aligned with our brand. I’ll definitely be collaborating with him again for future
+                    client projects."</p>
+                <div class="testimonial-author">M. Patel</div>
+                <div class="testimonial-role">Agency Lead</div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-avatar"><img src="Sarah K..jpg" alt="Sarah K. - Online Boutique Owner" width="72" height="72" loading="lazy" decoding="async"></div>
+                <div class="stars">★★★★★</div>
+                <p>"I absolutely loved working with him. I run a small online boutique and really needed someone who
+                    could understand my brand style. He created a beautiful, clean, and modern website that matched my
+                    vision perfectly. He communicated clearly, handled all my requests with patience, and delivered
+                    everything right on time. My customers now find it much easier to browse and shop. I’m genuinely
+                    happy with the results!"</p>
+                <div class="testimonial-author">Sarah K.</div>
+                <div class="testimonial-role">Online Boutique Owner</div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-avatar"><img src="David R.jpg" alt="David R. - Fitness Coach" width="72" height="72" loading="lazy" decoding="async"></div>
+                <div class="stars">★★★★★</div>
+                <p>"As a fitness coach, I needed a website that looked energetic, clean, and easy to use. He nailed it.
+                    From the layout to the booking section, everything works smoothly and looks professional. He always
+                    responded quickly, guided me through the whole process, and made sure every detail was exactly how I
+                    wanted. My clients love the new site, and I’ve already seen an increase in bookings. Highly
+                    recommended!"</p>
+                <div class="testimonial-author">David R.</div>
+                <div class="testimonial-role">Fitness Coach</div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-avatar"><img src="Emily J.jpg" alt="Emily J. - Digital Marketer" width="72" height="72" loading="lazy" decoding="async"></div>
+                <div class="stars">★★★★☆</div>
+                <p>"Working with him felt like working with someone who truly cares. I’m a digital marketer, and I
+                    needed a website that clearly showcased my services. He took the time to understand my goals,
+                    suggested improvements, and delivered a clean, fast, and well-designed site. The whole process was
+                    easy and stress-free. I appreciate the professionalism and creativity — I’ll definitely work with
+                    him again.""</p>
+                <div class="testimonial-author">Emily Joseph</div>
+                <div class="testimonial-role">Digital Marketer</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <h2 class="section-title">Let's Build Something Great Together</h2>
+        <p class="section-subtitle">Ready to take your business online? Get in touch for a free consultation</p>
+        <form class="contact-form" method="POST" action="#">
+            <div class="form-group">
+                <label for="contact-name">Full Name</label>
+                <input type="text" id="contact-name" name="name" placeholder="Your Name" required aria-required="true">
+            </div>
+            <div class="form-group">
+                <label for="contact-email">Email Address</label>
+                <input type="email" id="contact-email" name="email" placeholder="your@email.com" required
+                    aria-required="true">
+            </div>
+            <div class="form-group">
+                <label for="contact-message">Message</label>
+                <textarea id="contact-message" name="message" placeholder="Tell me about your project..." required
+                    aria-required="true"></textarea>
+            </div>
+            <button type="submit" class="submit-btn" aria-label="Send your message">Submit</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Legal</h3>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Cookie Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Connect</h3>
+                <ul>
+                    <li><a href="https://www.linkedin.com/in/muhammad-noman00/">LinkedIn</a></li>
+                    <li><a href="https://www.instagram.com/noman_shabbir00/">Instagram</a></li>
+                    <li><a href="https://github.com/nomanshabbir03/">GitHub</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Get in Touch</h3>
+                <ul>
+                    <li><a href="mailto:contactnomanshabbir@gmail.com">contactnomanshabbir@gmail.com</a></li>
+                    <li><a href="https://wa.me/923090334327">WhatsApp</a></li>
+                    <li>Lahore, Pakistan</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2023-2025 All Rights Reserved</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile nav toggle behavior with accessibility enhancements
+        const navToggle = document.querySelector('.nav-toggle');
+        const navLinks = document.querySelector('.nav-links');
+
+        if (navToggle && navLinks) {
+            // Toggle menu on button click
+            navToggle.addEventListener('click', function () {
+                const expanded = this.getAttribute('aria-expanded') === 'true';
+                this.setAttribute('aria-expanded', String(!expanded));
+                navLinks.classList.toggle('open');
+
+                // Move focus to first menu item when opening
+                if (!expanded) {
+                    const firstLink = navLinks.querySelector('a');
+                    if (firstLink) {
+                        setTimeout(() => firstLink.focus(), 100);
+                    }
+                }
+            });
+
+            // Close menu when clicking outside
+            document.addEventListener('click', function (e) {
+                if (!navToggle.contains(e.target) && !navLinks.contains(e.target) && navLinks.classList.contains('open')) {
+                    navLinks.classList.remove('open');
+                    navToggle.setAttribute('aria-expanded', 'false');
+                }
+            });
+
+            // Close menu on Escape key
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && navLinks.classList.contains('open')) {
+                    navLinks.classList.remove('open');
+                    navToggle.setAttribute('aria-expanded', 'false');
+                    navToggle.focus();
+                }
+            });
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+
+                    // Set focus to the target for accessibility
+                    setTimeout(() => {
+                        target.focus();
+                        if (!target.hasAttribute('tabindex')) {
+                            target.setAttribute('tabindex', '-1');
+                        }
+                    }, 100);
+                }
+
+                // If mobile nav is open, close it after clicking a link
+                if (navLinks && navLinks.classList.contains('open')) {
+                    navLinks.classList.remove('open');
+                    if (navToggle) navToggle.setAttribute('aria-expanded', 'false');
+                }
+            });
+        });
+
+        // Form submission with validation feedback
+        const contactForm = document.querySelector('.contact-form');
+        if (contactForm) {
+            contactForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+
+                // Get form values
+                const nameInput = this.querySelector('#contact-name');
+                const emailInput = this.querySelector('#contact-email');
+                const messageInput = this.querySelector('#contact-message');
+
+                // Basic validation
+                if (nameInput.value.trim() && emailInput.value.trim() && messageInput.value.trim()) {
+                    alert('Thank you for your message! I will get back to you soon.');
+                    this.reset();
+                    nameInput.focus();
+                } else {
+                    alert('Please fill in all fields.');
+                }
+            });
+        }
+
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections for animation
+        document.querySelectorAll('section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(20px)';
+            section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(section);
+        });
+
+        // Handle window resize to close mobile menu on larger screens
+        let wasSmallScreen = window.innerWidth <= 768;
+        window.addEventListener('resize', function () {
+            const isSmallScreen = window.innerWidth <= 768;
+            if (wasSmallScreen && !isSmallScreen && navLinks && navLinks.classList.contains('open')) {
+                navLinks.classList.remove('open');
+                if (navToggle) navToggle.setAttribute('aria-expanded', 'false');
+            }
+            wasSmallScreen = isSmallScreen;
+        });
+    </script>
+</body>
+</html>
