@@ -767,6 +767,62 @@
             font-size: 0.95rem;
         }
 
+        /* Floating WhatsApp Button */
+        .whatsapp-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            text-decoration: none;
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.35);
+            transition: all 0.3s ease;
+            z-index: 999;
+            border: none;
+            padding: 0;
+        }
+
+        .whatsapp-button svg {
+            width: 30px;
+            height: 30px;
+            display: block;
+        }
+
+        .whatsapp-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 35px rgba(37, 211, 102, 0.5);
+        }
+
+        .whatsapp-button:focus {
+            outline: 2px solid #1f873f;
+            outline-offset: 2px;
+        }
+
+        .whatsapp-button:active {
+            transform: scale(0.95);
+        }
+
+        /* Mobile: Slightly smaller button */
+        @media (max-width: 768px) {
+            .whatsapp-button {
+                width: 55px;
+                height: 55px;
+                bottom: 20px;
+                right: 20px;
+            }
+
+            .whatsapp-button svg {
+                width: 28px;
+                height: 28px;
+            }
+        }
+
         /* ===========================
            RESPONSIVE DESIGN (FULLY ENHANCED)
            Mobile-first approach with comprehensive media queries for tablets, mobile, and extra-small devices.
@@ -1513,7 +1569,7 @@
                 presence</h2>
             <div class="cta-buttons">
                 <a href="#projects" class="btn btn-primary">View My Work</a>
-                <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+                <a href="https://wa.me/923090334327?text=Hello%2C%20I%20would%20like%20to%20discuss%20a%20project" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Get In Touch</a>
             </div>
         </div>
     </section>
@@ -1835,6 +1891,18 @@
             <p>© 2023-2025 All Rights Reserved</p>
         </div>
     </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/923090334327?text=Hello%2C%20I%20would%20like%20to%20discuss%20a%20project" 
+       class="whatsapp-button" 
+       target="_blank" 
+       rel="noopener noreferrer" 
+       aria-label="Chat with us on WhatsApp" 
+       title="Chat with us on WhatsApp">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.076 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421-7.403h-.004c-1.125 0-2.235.356-3.149 1.043l-.226.153-2.34-.614.625 2.255-.146.232c-.727.906-1.11 1.95-1.11 3.04 0 3.11 2.533 5.643 5.643 5.643 1.505 0 2.92-.586 3.978-1.645 1.058-1.059 1.64-2.473 1.64-3.978 0-3.11-2.533-5.643-5.643-5.643zm0-2.043c4.537 0 8.224 3.688 8.224 8.224 0 4.537-3.688 8.224-8.224 8.224-1.392 0-2.747-.348-3.918-.987L1 23l2.257-6.553c-.637-1.171-.985-2.526-.985-3.918 0-4.537 3.688-8.224 8.224-8.224" fill="white"/>
+        </svg>
+    </a>
 
     <script>
         // Mobile nav toggle behavior with accessibility enhancements
